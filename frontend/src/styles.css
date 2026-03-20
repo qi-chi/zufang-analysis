@@ -1,0 +1,509 @@
+/* 温馨风格：暖色背景 + 圆角卡片 */
+:root {
+  --bg: #fff7ed;
+  --card: rgba(255, 255, 255, 0.88);
+  --border: rgba(148, 163, 184, 0.38);
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: #f59e0b;
+  --accent-2: #fb7185;
+  --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  color: var(--text);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    "Microsoft YaHei",
+    "PingFang SC",
+    "Noto Sans CJK SC",
+    Arial,
+    sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 15% 10%, #ffedd5 0%, transparent 55%),
+    radial-gradient(900px 500px at 85% 15%, #fde68a 0%, transparent 55%),
+    linear-gradient(180deg, var(--bg), #ffffff 60%);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 22px 16px 28px;
+}
+
+.header {
+  border: 1px solid var(--border);
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 30%, #fde68a 100%);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  padding: 30px 36px;
+  box-shadow: 0 20px 60px rgba(245, 158, 11, 0.15), var(--shadow);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(251, 113, 133, 0.1) 0%, transparent 70%);
+  animation: pulse 8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 900;
+  margin: 0 0 16px 0;
+  letter-spacing: 0.5px;
+  color: #1f2937;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.desc {
+  margin: 0;
+  color: #b45309;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  font-weight: 500;
+}
+
+.panel {
+  margin-top: 14px;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  background: #fffbeb;
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 20px 60px rgba(245, 158, 11, 0.15), var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 70px rgba(245, 158, 11, 0.2), var(--shadow);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 0.9fr 0.9fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.input,
+.select,
+.button {
+  height: 40px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0 12px;
+  outline: none;
+}
+
+.range {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.button {
+  cursor: pointer;
+  font-weight: 750;
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.9), rgba(251, 113, 133, 0.75));
+  color: #1f2937;
+  padding: 0 16px;
+  transition: transform 0.05s ease, filter 0.15s ease;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.content {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 14px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  min-height: 620px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+  border-color: rgba(249, 115, 22, 0.45);
+}
+
+.card h2 {
+  margin: 0 0 10px 0;
+  font-size: 16px;
+  letter-spacing: 0.2px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.list {
+  height: 560px;
+  overflow: auto;
+  padding-right: 6px;
+}
+
+.house {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  padding: 12px;
+  margin: 10px 0;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.1s ease, background-color 0.1s ease;
+}
+
+.house:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+  border-color: rgba(249, 115, 22, 0.5);
+  background: #fffdf7;
+}
+
+.houseTop {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 850;
+  color: #b45309;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.12);
+  color: #92400e;
+}
+
+.meta {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #374151;
+}
+
+@media (max-width: 980px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+  .content {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    min-height: unset;
+  }
+}
+
+/* 弹出“房源详情”模态框 */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+}
+
+.modalCard {
+  width: min(520px, 92vw);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.5);
+  padding: 18px 18px 14px;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.modalTitle {
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.modalClose {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+/* 分类卡片样式 */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.category-card {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.1s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+  border-color: rgba(249, 115, 22, 0.4);
+}
+
+.category-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+}
+
+.category-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.category-count {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 特色服务部分 */
+.services-section {
+  margin-top: 16px;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  background: #fffbeb;
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 15px 45px rgba(245, 158, 11, 0.15), var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.services-section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 70px rgba(245, 158, 11, 0.2), var(--shadow);
+}
+
+.services-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(251, 113, 133, 0.1) 0%, transparent 70%);
+  animation: pulse 8s ease-in-out infinite;
+  z-index: 0;
+}
+
+.services-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 16px 0;
+  color: #b45309;
+  text-shadow: 0 2px 4px rgba(180, 83, 9, 0.3);
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.services-title::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, #f59e0b, #fb7185);
+  border-radius: 2px;
+  margin: 8px auto 0;
+}
+
+/* AI推荐标题样式 */
+.ai-recommend-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 16px 0;
+  color: #b45309;
+  text-shadow: 0 2px 4px rgba(180, 83, 9, 0.3);
+}
+
+/* 条件筛选标题样式 */
+.filter-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 16px 0;
+  color: #b45309;
+  text-shadow: 0 2px 4px rgba(180, 83, 9, 0.3);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.service-card {
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(245, 158, 11, 0.15);
+  border-color: rgba(249, 115, 22, 0.6);
+}
+
+.service-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+  display: inline-block;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(251, 113, 133, 0.15));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  border: 2px solid rgba(245, 158, 11, 0.3);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+  transform: scale(1.1);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.35), rgba(251, 113, 133, 0.25));
+}
+
+.service-name {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: #b45309;
+}
+
+.service-desc {
+  font-size: 12px;
+  color: #fcd34d;
+  line-height: 1.5;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.service-desc {
+  font-size: 12px;
+  color: #4b5563;
+  line-height: 1.5;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+@media (max-width: 980px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
